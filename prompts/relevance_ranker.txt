@@ -1,0 +1,4 @@
+Optional reranking prompt for future versions.
+
+This MVP uses deterministic ranking by default for transparency and cost control.
+
