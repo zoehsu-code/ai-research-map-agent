@@ -167,6 +167,12 @@ REQUEST_TIMEOUT_SECONDS=30
 python app.py
 ```
 
+For the Streamlit interface:
+
+```bash
+streamlit run streamlit_app.py
+```
+
 Generated reports are written under `outputs/`. The `.gitignore` keeps generated reports and secrets out of version control.
 
 ## Run Tests and Quality Checks
@@ -190,6 +196,30 @@ This repository is ready for a Gradio Space:
 5. Set `OPENAI_MODEL` as a variable if you want a model other than the documented default.
 
 Do not commit `.env` or real API keys. The app writes generated files to the local `outputs/` directory, which is safe for local use and compatible with Spaces' ephemeral filesystem.
+
+## Streamlit Community Cloud Deployment
+
+This branch includes a Streamlit entrypoint for Community Cloud while keeping the Gradio app available.
+
+Use these settings when creating the Streamlit app:
+
+- Repository: `zoehsu-code/ai-research-map-agent`
+- Branch: `codex/streamlit-community-cloud`
+- Main file path: `streamlit_app.py`
+- Python dependencies: root `requirements.txt`
+
+In Streamlit Community Cloud, open **Advanced settings** and add secrets in TOML format:
+
+```toml
+OPENAI_API_KEY = "your_openai_key"
+OPENAI_MODEL = "gpt-4.1-mini"
+S2_API_KEY = ""
+LOG_LEVEL = "INFO"
+MAX_SEARCH_RESULTS_PER_QUERY = "10"
+REQUEST_TIMEOUT_SECONDS = "30"
+```
+
+`OPENAI_API_KEY` is required for full LLM analysis. `S2_API_KEY` is optional. A local example is provided at `.streamlit/secrets.toml.example`; never commit a real `.streamlit/secrets.toml`.
 
 ## Example Output Structure
 
